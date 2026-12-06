@@ -57,7 +57,7 @@
 
   <!-- Left Domain Graphic Motif (x=40..310, y=30..270) -->
   
-    <!-- Ellmos Robotics: MCP Standard, Articulated Arm & E-Stop Envelope -->
+    <!-- 201miles-robotics: MCP Standard, Articulated Arm & E-Stop Envelope -->
     <g transform="translate(45, 35)">
       <!-- 3D Spatial Bounding Safety Envelope -->
       <g stroke="#334155" stroke-width="1" stroke-dasharray="3 3" fill="none">
@@ -90,8 +90,8 @@
 
       <!-- Tool Standard Label at Bottom -->
       <g transform="translate(80, 185)">
-        <rect width="135" height="18" rx="4" fill="#0f172a" stroke="#f97316" stroke-width="1"/>
-        <text x="8" y="13" class="font-mono" font-size="7.5" font-weight="700" fill="#f97316">MCP: ellmos.robotics.v1</text>
+        <rect width="143" height="18" rx="4" fill="#0f172a" stroke="#f97316" stroke-width="1"/>
+        <text x="8" y="13" class="font-mono" font-size="7.5" font-weight="700" fill="#f97316">MCP: mile201.robotics.v1</text>
       </g>
     </g>
     
@@ -103,12 +103,12 @@
   <g transform="translate(360, 0)">
     <!-- Top Category Badge -->
     <g transform="translate(0, 48)">
-      <rect width="301.6" height="24" rx="5" fill="#f97316" fill-opacity="0.14" stroke="#f97316" stroke-width="1"/>
-      <text x="12" y="16" class="font-mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#f97316">ELLMOS-AI // ACTUATION // ROBOTICS MCP</text>
+      <rect width="287.2" height="24" rx="5" fill="#f97316" fill-opacity="0.14" stroke="#f97316" stroke-width="1"/>
+      <text x="12" y="16" class="font-mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#f97316">MILE201 // ACTUATION // ROBOTICS MCP</text>
     </g>
 
     <!-- Repository Title -->
-    <text x="0" y="122" class="font-sans" font-size="44" font-weight="800" letter-spacing="-1" fill="url(#title-grad)">ellmos-robotics</text>
+    <text x="0" y="122" class="font-sans" font-size="44" font-weight="800" letter-spacing="-1" fill="url(#title-grad)">201miles-robotics</text>
 
     <!-- English Subtitle / Tagline -->
     <text x="0" y="158" class="font-sans" font-size="17" font-weight="500" fill="#94a3b8">Canonical Robotics MCP Tool Standard &amp; Fail-Safe E-Stop Envelope</text>
