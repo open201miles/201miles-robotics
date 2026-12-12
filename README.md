@@ -56,7 +56,7 @@ Note that the CLI `estop` command writes the shared E-Stop file; reset it from P
 
 ## Relation to ellmos and Open Ocean
 
-`ellmos-robotics` is one of the extension modules listed in the [Open Ocean](https://github.com/ellmos-ai/open-ocean) module map. The envelope has a `human_in_collision_zone` flag intended to be fed by [ellmos-sensation](https://github.com/ellmos-ai/ellmos-sensation); that coupling is not implemented in this repository. Module metadata is in `ellmos-module.v2.json`.
+`ellmos-robotics` is one of the extension modules listed in the [Open Ocean](https://github.com/open201miles/201miles-adaptive-installer) module map. The envelope has a `human_in_collision_zone` flag intended to be fed by [ellmos-sensation](https://github.com/open201miles/201miles-sensation); that coupling is not implemented in this repository. Module metadata is in `ellmos-module.v2.json`.
 
 ## License
 

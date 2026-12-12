@@ -56,7 +56,7 @@ Hinweis: Der CLI-Befehl `estop` schreibt die gemeinsame E-Stop-Datei; zurückges
 
 ## Bezug zu ellmos und Open Ocean
 
-`ellmos-robotics` gehört zu den Erweiterungsmodulen in der Modulzuordnung von [Open Ocean](https://github.com/ellmos-ai/open-ocean). Die Hülle hat ein Flag `human_in_collision_zone`, das von [ellmos-sensation](https://github.com/ellmos-ai/ellmos-sensation) gespeist werden soll; diese Kopplung ist in diesem Repository nicht umgesetzt. Die Modul-Metadaten stehen in `ellmos-module.v2.json`.
+`ellmos-robotics` gehört zu den Erweiterungsmodulen in der Modulzuordnung von [Open Ocean](https://github.com/open201miles/201miles-adaptive-installer). Die Hülle hat ein Flag `human_in_collision_zone`, das von [ellmos-sensation](https://github.com/open201miles/201miles-sensation) gespeist werden soll; diese Kopplung ist in diesem Repository nicht umgesetzt. Die Modul-Metadaten stehen in `ellmos-module.v2.json`.
 
 ## Lizenz
 
