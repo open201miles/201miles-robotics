@@ -1,6 +1,32 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.pytest_temp/
+.pytest_tmp/
+.ruff_cache/
+.coverage
+htmlcov/
 dist/
 build/
 *.egg-info/
+
+# Local runtime & safety state
+estop.json
+*.tmp
+*.log
+.env
+.env.*
+!.env.example
+
+# Local governance & data-gate exclusions
+MARKETING-LOG.txt
+*MARKETING-LOG*
+*.db
+*.sqlite*
+*.bachdb*
+*export*.csv
+*dump*
+inbox_config*
+TO-DECIDE-USER*
+LOCK*.txt
+data/temp/
