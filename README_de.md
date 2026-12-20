@@ -6,7 +6,11 @@
 
 [English](README.md) | **Deutsch**
 
-Werkzeugstandard `ellmos.robotics.mcp.v1` für die Kommunikation von LLMs mit Robotern im ellmos-Ökosystem (BACH, Open Ocean): ein Hub mit fünf Roboter-Werkzeugen, eine Sicherheitshülle (Geschwindigkeit, Kraft, Arbeitsraumgrenzen, E-Stop) und Treiberprofile. Ein kleines, abhängigkeitsfreies Python-Paket.
+[![CI](https://github.com/open201miles/201miles-robotics/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/201miles-robotics/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Lizenz: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+Werkzeugstandard `ellmos.robotics.mcp.v1` für die Kommunikation von LLMs mit Robotern im `open201miles`- / BACH- / Open-Ocean-Ökosystem: ein Hub mit fünf Roboter-Werkzeugen, eine Sicherheitshülle (Geschwindigkeit, Kraft, Arbeitsraumgrenzen, E-Stop) und Treiberprofile. Ein kleines, abhängigkeitsfreies Python-Paket (Repository `open201miles/201miles-robotics`; der Python-Paketname `ellmos-robotics` / `ellmos_robotics` bleibt aus Kompatibilitätsgründen erhalten).
 
 > **Status: early (v0.1.0), nur Simulation.** Die Treiberklassen (`ros2_bridge`, `serial_esp32`, `lerobot_embodied`, `mavlink_rover`) sind Stubs mit Kennung und Protokollname; keine davon spricht mit Hardware. Alle Hub-Ergebnisse stammen aus simuliertem Speicherzustand und tragen `"demo": true`. Die Sicherheitslogik (Hüllenprüfung, persistenter E-Stop) ist echt und getestet, das Paket darf in diesem Zustand aber nicht zur Bewegung physischer Hardware verwendet werden.
 
@@ -15,9 +19,9 @@ Werkzeugstandard `ellmos.robotics.mcp.v1` für die Kommunikation von LLMs mit Ro
 - **`RoboticsHub`** implementiert die Werkzeugoberfläche:
   - `robot_capabilities()`: Treiber, Gelenke (`shoulder_pan`, `elbow_flex`, `wrist_roll`, `gripper`), Koordinatenrahmen, aktuelle Sicherheitshülle
   - `robot_telemetry()`: simulierte Position, Gelenkwerte, Batterie, E-Stop- und Kollisionszonen-Flags, Zeitstempel
-  - `robot_actuate(joint, value, speed_mps=0.2, force_n=5.0)`
-  - `robot_navigate(x, y, z=0.25, speed_mps=0.25, frame_id="base_link")`
-  - `robot_stop_emergency(reason)`: immer erlaubt, auch ohne Robotik-Berechtigung
+  - `robot_actuate(joint_or_axis, target_value, *, speed_mps=0.2, force_n=5.0)`
+  - `robot_navigate(x, y, z=0.25, *, speed_mps=0.25, frame_id="base_link")`
+  - `robot_stop_emergency(reason="operator_e_stop")`: immer erlaubt, auch ohne Robotik-Berechtigung
   - `reset_emergency_stop()`: erfordert Robotik-Berechtigung
 - **`RoboticsSafetyEnvelope`** (Standardwerte): max. Geschwindigkeit 0,5 m/s, max. Kraft 15 N, Arbeitsraum x und y in [-2, 2], z in [0, 1,8]. Eine Anfrage wird mit `RoboticsSafetyViolationError` abgelehnt, wenn der E-Stop aktiv ist, `human_in_collision_zone` gesetzt ist, Geschwindigkeit oder Kraft zu hoch sind oder ein Wegpunkt außerhalb der Grenzen liegt.
 - **Persistenter E-Stop (fail-closed):** Der Stopp wird atomar in eine Zustandsdatei geschrieben und von jeder neuen Hub-Instanz übernommen. Eine unlesbare oder fehlerhafte Zustandsdatei gilt als gestoppt. Standardpfad ist `~/.bach/robotics_estop.json`, überschreibbar über die Umgebungsvariable `BACH_ROBOTICS_ESTOP_PATH`, das Argument `state_path` oder die CLI-Option `--state-path`.
@@ -29,7 +33,7 @@ Benötigt Python 3.10 oder neuer; es gibt keine Laufzeitabhängigkeiten. Aus ein
 
 ```bash
 pip install -e .
-pip install -e ".[dev]"   # pytest
+pip install -e ".[dev]"   # pytest, ruff
 ```
 
 ## Nutzung
@@ -43,6 +47,8 @@ ellmos-robotics --state-path ./estop.json estop --reason "test"
 ellmos-robotics --state-path ./estop.json telemetry
 ```
 
+Hinweis: `navigate` erwartet alle drei Positionskoordinaten (`x`, `y`, `z`).
+
 ```python
 from ellmos_robotics.mcp_standard import RoboticsHub
 
@@ -52,12 +58,27 @@ hub.robot_stop_emergency("operator")
 # jedes weitere robot_actuate / robot_navigate löst nun RoboticsSafetyViolationError aus
 ```
 
-Hinweis: Der CLI-Befehl `estop` schreibt die gemeinsame E-Stop-Datei; zurückgesetzt wird sie in Python mit `reset_emergency_stop()` oder durch Löschen der Zustandsdatei. Die Tests liegen in `tests/test_robotics.py` (Aufruf mit `pytest`).
+Hinweis: Der CLI-Befehl `estop` schreibt die gemeinsame E-Stop-Datei, sofern kein `--state-path` angegeben ist; zurückgesetzt wird sie in Python mit `reset_emergency_stop()` oder durch Löschen der Zustandsdatei.
 
-## Bezug zu ellmos und Open Ocean
+## Prüfung & Governance
 
-`ellmos-robotics` gehört zu den Erweiterungsmodulen in der Modulzuordnung von [Open Ocean](https://github.com/open201miles/201miles-adaptive-installer). Die Hülle hat ein Flag `human_in_collision_zone`, das von [ellmos-sensation](https://github.com/open201miles/201miles-sensation) gespeist werden soll; diese Kopplung ist in diesem Repository nicht umgesetzt. Die Modul-Metadaten stehen in `ellmos-module.v2.json`.
+Unit- und Metadaten-Vertragstests (`tests/test_robotics.py`, `tests/test_metadata.py`) sowie Lint-Prüfungen lokal ausführen:
+
+```bash
+ruff check --no-cache .
+python -m compileall -q src tests
+pytest -v
+```
+
+- Sicherheitsmeldungen: [SECURITY.md](SECURITY.md)
+- Mitwirken: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Verhaltenskodex: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- Änderungsprotokoll: [CHANGELOG.md](CHANGELOG.md)
+
+## Bezug zu Open Ocean
+
+`ellmos-robotics` gehört zu den Erweiterungsmodulen in der Modulzuordnung von [Open Ocean](https://github.com/open201miles/201miles-adaptive-installer). Die Hülle hat ein Flag `human_in_collision_zone`, das von [201miles-sensation](https://github.com/open201miles/201miles-sensation) gespeist werden soll; diese Kopplung ist in diesem Repository nicht umgesetzt. Die Modul-Metadaten stehen in `ellmos-module.v2.json`.
 
 ## Lizenz
 
-MIT, wie in `pyproject.toml` angegeben.
+[MIT License](LICENSE) — Copyright (c) 2026 Lukas Geiger.
